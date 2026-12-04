@@ -1,0 +1,7 @@
+schemaVersion: 1
+id: steam
+name: 蒸す
+phases:
+  - { id: prep, source: recipe, allowedActions: [prepare] }
+  - { id: cook, source: recipe, allowedActions: [heat] }
+  - { id: finish, source: recipe, allowedActions: [measure, serve] }

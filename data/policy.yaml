@@ -1,0 +1,3 @@
+schemaVersion: 1
+overlapMarginSeconds: 30
+planningHints: { familiarDays: 3, newDays: 3, freeDays: 1 }

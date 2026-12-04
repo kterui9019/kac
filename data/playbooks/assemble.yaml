@@ -1,0 +1,7 @@
+schemaVersion: 1
+id: assemble
+name: 和える
+phases:
+  - { id: prep, source: recipe, allowedActions: [prepare] }
+  - { id: sauce, source: flavor }
+  - { id: finish, source: recipe, allowedActions: [mix, rest, serve] }

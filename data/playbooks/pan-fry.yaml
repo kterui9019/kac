@@ -1,0 +1,7 @@
+schemaVersion: 1
+id: pan-fry
+name: 焼く
+phases:
+  - { id: prep, source: recipe, allowedActions: [prepare, measure] }
+  - { id: cook, source: recipe, allowedActions: [heat] }
+  - { id: finish, source: recipe, allowedActions: [serve] }

@@ -1,0 +1,13 @@
+schemaVersion: 1
+resources:
+  bowl: 2
+  board: 1
+  pan: 1
+  pot: 1
+  hotcook: 1
+  shuttle-chef: 1
+  multi-grill: 1
+  silicone-steamer: 1
+  bistro: 1
+  thermometer: 1
+  multiquick: 1

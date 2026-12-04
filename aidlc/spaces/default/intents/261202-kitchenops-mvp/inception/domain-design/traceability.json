@@ -1,0 +1,61 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "US1.1",
+    "US2.1",
+    "US2.2",
+    "US3.1",
+    "US3.2",
+    "US3.3",
+    "US3.4",
+    "US3.5",
+    "US4.1"
+  ],
+  "coverage": [
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "RecipeCompiler"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "KitchenApp"
+    },
+    {
+      "id": "US2.2",
+      "status": "OK",
+      "target": "Shopping"
+    },
+    {
+      "id": "US3.1",
+      "status": "OK",
+      "target": "KitchenApp, RecipeCompiler, CookingRuntime"
+    },
+    {
+      "id": "US3.2",
+      "status": "OK",
+      "target": "CookingRuntime"
+    },
+    {
+      "id": "US3.3",
+      "status": "OK",
+      "target": "MealScheduler, CookingRuntime"
+    },
+    {
+      "id": "US3.4",
+      "status": "OK",
+      "target": "CookingRuntime, KitchenApp"
+    },
+    {
+      "id": "US3.5",
+      "status": "OK",
+      "target": "Feedback, KitchenApp"
+    },
+    {
+      "id": "US4.1",
+      "status": "OK",
+      "target": "CatalogCli"
+    }
+  ]
+}

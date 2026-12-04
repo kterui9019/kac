@@ -1,0 +1,51 @@
+# 無塩トマトを使う仕込み例。追加塩4g / 総量504g ≈ 0.8%。製品の食塩相当量と蒸発量は未実測。
+schemaVersion: 1
+id: tomato-tofu
+name: 豆腐とトマトの煮込み
+playbook: simmer
+baseServings: 2
+minServings: 1
+maxServings: 4
+exclusiveResources: { pot: 1 }
+ingredients:
+  - { id: tofu, name: 木綿豆腐, amount: 300, unit: g }
+  - { id: tomato, name: カットトマト（食塩無添加）, amount: 200, unit: g }
+  - { id: salt, name: 塩, amount: 4, unit: g }
+bindings:
+  prep:
+    - {
+        id: cut,
+        action: prepare,
+        take: [tofu],
+        resources: { board: 1 },
+        instruction: 豆腐をひと口大に切って鍋に入れる,
+        estimatedSeconds: 60,
+      }
+    - {
+        id: tomato,
+        action: measure,
+        take: [tomato],
+        instruction: 鍋にカットトマトを加える,
+        estimatedSeconds: 20,
+      }
+    - {
+        id: season,
+        action: measure,
+        take: [salt],
+        instruction: 鍋に塩を加える,
+        estimatedSeconds: 15,
+      }
+  cook:
+    - id: simmer
+      action: heat
+      uses: [tofu, tomato, salt]
+      instruction: 中火で煮立たせ、弱火にして鍋底を時々混ぜながら煮る
+      estimatedSeconds: 480
+      completion: 豆腐の中心まで熱くなり、全体がなじんだことを確認して火を止める
+  finish:
+    - {
+        id: serve,
+        action: serve,
+        instruction: 火が消えていることを確かめ、煮汁と一緒に器に盛る,
+        estimatedSeconds: 30,
+      }

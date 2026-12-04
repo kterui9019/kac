@@ -1,0 +1,50 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-feedback-offline",
+  "upstream_ids": [
+    "NFR2.1",
+    "NFR2.2",
+    "NFR1.1",
+    "NFR3.2",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR4.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "静的サーバーと世代別Cache Storage"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "可視性に応じたWake Lockとブラウザー試験"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Chromiumの2画面幅検査"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "CIの全テスト・カバレッジゲート"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "既存IndexedDBの取引境界"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "静的資産許可リスト・端末内保存"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "mainのSHA付き静的成果物"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-weekly-shopping",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Chromiumの320px・768px検査"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "ローカル静的配信・オフライン検査"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "Node CLIのリビジョン一致・決定性比較"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "CIの全検査と80%閾値"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "ブラウザー内のBlob・Clipboardのみ"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "読み取り権限とサンプル限定の配布許可リスト"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "CLI失敗コード・UI無効入力テスト"
+    }
+  ]
+}

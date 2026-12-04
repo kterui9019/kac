@@ -1,0 +1,92 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-multi-dish",
+  "upstream_ids": [
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.3.4",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.4.3",
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "tests/u3/meal.test.ts"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "src/app/cooking-view.tsx"
+    },
+    {
+      "id": "AC3.3.1",
+      "status": "OK",
+      "target": "src/scheduler/resources.ts"
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "OK",
+      "target": "tests/u3/scheduler.test.ts"
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "OK",
+      "target": "src/runtime/index.ts"
+    },
+    {
+      "id": "AC3.3.4",
+      "status": "OK",
+      "target": "src/scheduler/index.ts"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "N/A",
+      "target": "u5-feedback-offline"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "OK",
+      "target": "src/runtime/index.ts"
+    },
+    {
+      "id": "AC3.4.3",
+      "status": "OK",
+      "target": "tests/e2e/u3-multi-dish.spec.ts"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "tests/e2e/u3-multi-dish.spec.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "tests/u3/runtime.test.ts"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "tests/u3/scheduler.test.ts"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "tests/u3/runtime.test.ts"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "tests/e2e/u3-multi-dish.spec.ts"
+    }
+  ]
+}

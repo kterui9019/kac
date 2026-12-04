@@ -1,0 +1,62 @@
+{
+  "stage": "functional-design",
+  "unit": "u5-feedback-offline",
+  "upstream_ids": [
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.4.3",
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.4.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "N/A",
+      "target": "u2-single-dish"
+    },
+    {
+      "id": "AC3.4.3",
+      "status": "OK",
+      "target": "frontend-components.md"
+    },
+    {
+      "id": "AC3.5.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "N/A",
+      "target": "u4-weekly-shopping"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC4.1.3",
+      "status": "OK",
+      "target": "frontend-components.md"
+    },
+    {
+      "id": "AC4.1.4",
+      "status": "OK",
+      "target": "functional-spec.md"
+    }
+  ]
+}

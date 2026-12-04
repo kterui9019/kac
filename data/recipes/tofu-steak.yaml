@@ -1,0 +1,44 @@
+schemaVersion: 1
+id: tofu-steak
+name: 木綿豆腐のごま油焼き
+baseServings: 2
+minServings: 1
+maxServings: 2
+playbook: pan-fry
+exclusiveResources: { pan: 1 }
+ingredients:
+  - { id: tofu, name: 木綿豆腐, amount: 300, unit: g }
+  - { id: oil, name: ごま油, amount: 5, unit: g }
+  - { id: salt, name: 塩, amount: 2.4, unit: g }
+bindings:
+  prep:
+    - id: drain
+      action: prepare
+      instruction: 木綿豆腐の水気を拭いて、厚さ1cmに切る
+      take: [tofu]
+      resources: { board: 1 }
+      estimatedSeconds: 60
+    - id: season
+      action: measure
+      instruction: 豆腐の両面に塩を振る
+      take: [salt]
+      uses: [tofu]
+      estimatedSeconds: 20
+    - id: oil-pan
+      action: measure
+      instruction: フライパンにごま油を広げる
+      take: [oil]
+      estimatedSeconds: 10
+  cook:
+    - id: fry
+      action: heat
+      instruction: 豆腐を重ならずに並べて中火で焼き、焼き色を見ながら裏返す
+      uses: [tofu]
+      estimatedSeconds: 180
+      timerSeconds: 180
+      completion: 両面に焼き色がつき、中心まで温まったことを確認して火を止める
+  finish:
+    - id: serve
+      action: serve
+      instruction: 火が消えていることを確認し、豆腐を器に盛る
+      estimatedSeconds: 20

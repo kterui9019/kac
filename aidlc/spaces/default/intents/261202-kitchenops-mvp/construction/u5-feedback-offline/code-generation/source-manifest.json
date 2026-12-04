@@ -1,0 +1,103 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-feedback-offline",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".github/workflows/kitchenops.yml"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "AGENTS.md"
+    },
+    {
+      "path": "scripts/pwa.ts"
+    },
+    {
+      "path": "scripts/serve.mjs"
+    },
+    {
+      "path": "scripts/verify-export.ts"
+    },
+    {
+      "path": "src/app/cooking-shell.tsx"
+    },
+    {
+      "path": "src/app/cooking-view.tsx"
+    },
+    {
+      "path": "src/app/download.ts"
+    },
+    {
+      "path": "src/app/finish-feedback.tsx"
+    },
+    {
+      "path": "src/app/globals.css"
+    },
+    {
+      "path": "src/app/layout.tsx"
+    },
+    {
+      "path": "src/app/offline-status.tsx"
+    },
+    {
+      "path": "src/app/shopping-view.tsx"
+    },
+    {
+      "path": "src/app/weekly-plan.tsx"
+    },
+    {
+      "path": "src/runtime/controller.ts"
+    },
+    {
+      "path": "src/runtime/feedback.ts"
+    },
+    {
+      "path": "src/runtime/storage.ts"
+    },
+    {
+      "path": "src/runtime/types.ts"
+    },
+    {
+      "path": "src/pwa/kitchenops.svg"
+    },
+    {
+      "path": "src/pwa/kitchenops-192.png"
+    },
+    {
+      "path": "src/pwa/kitchenops-512.png"
+    },
+    {
+      "path": "src/pwa/registration.ts"
+    },
+    {
+      "path": "src/pwa/wake-lock.ts"
+    },
+    {
+      "path": "src/pwa/worker.js"
+    },
+    {
+      "path": "tests/e2e/u1-preview.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u5-finish-offline.spec.ts"
+    },
+    {
+      "path": "tests/u5/feedback-storage.test.ts"
+    },
+    {
+      "path": "tests/u5/feedback.test.ts"
+    },
+    {
+      "path": "tests/u5/fixture.ts"
+    },
+    {
+      "path": "tests/u5/pwa.test.ts"
+    },
+    {
+      "path": "tests/u5/wake-lock.test.ts"
+    }
+  ]
+}

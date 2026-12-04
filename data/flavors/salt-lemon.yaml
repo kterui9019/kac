@@ -1,0 +1,7 @@
+schemaVersion: 1
+id: salt-lemon
+name: 塩レモン
+baseServings: 2
+ingredients:
+  - { id: lemon, name: レモン果汁, amount: 4, unit: g }
+  - { id: salt, name: 塩, amount: 2, unit: g }

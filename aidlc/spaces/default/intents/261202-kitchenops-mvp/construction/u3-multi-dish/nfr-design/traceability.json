@@ -1,0 +1,38 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-multi-dish",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "料理名付き警告と一列の主操作"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "複数の絶対期限と復帰時の再選択"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "保存順と固定時刻による候補計算"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "書込み境界内の時刻・器具・版の照合"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "端末内の料理別ID照合"
+    }
+  ]
+}

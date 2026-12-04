@@ -1,0 +1,39 @@
+schemaVersion: 1
+id: lemon-cucumber
+name: きゅうりの塩レモン和え
+baseServings: 2
+minServings: 2
+maxServings: 4
+playbook: assemble
+flavor: salt-lemon
+weightAdjustment:
+  { sourceIngredientId: cucumber, scaledIngredientIds: [lemon, salt] }
+exclusiveResources: { bowl: 1 }
+ingredients:
+  - { id: cucumber, name: きゅうり, amount: 244, unit: g }
+bindings:
+  prep:
+    - id: slice
+      action: prepare
+      instruction: きゅうりを洗い、薄い輪切りにする
+      take: [cucumber]
+      resources: { board: 1 }
+      estimatedSeconds: 90
+  finish:
+    - id: dress
+      action: mix
+      instruction: きゅうりに塩レモンだれを和える
+      uses: [cucumber, sauce]
+      estimatedSeconds: 30
+    - id: chill
+      action: rest
+      mode: wait
+      instruction: 小鉢に移す前に、冷蔵庫で味をなじませる
+      overlapSafe: true
+      safetyNote: 加熱や見守りを必要としない冷蔵工程です。
+      timerSeconds: 300
+      completion: 冷蔵庫から取り出し、味のなじみ具合を確認する
+    - id: serve
+      action: serve
+      instruction: 小鉢に盛り付ける
+      estimatedSeconds: 20

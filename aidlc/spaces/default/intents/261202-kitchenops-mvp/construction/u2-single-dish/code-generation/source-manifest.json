@@ -1,0 +1,85 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-single-dish",
+  "version": 1,
+  "writes": [
+    {
+      "path": "data/recipes/lemon-cucumber.yaml"
+    },
+    {
+      "path": "src/domain/schema.ts"
+    },
+    {
+      "path": "src/domain/types.ts"
+    },
+    {
+      "path": "src/compiler/index.ts"
+    },
+    {
+      "path": "src/runtime/types.ts"
+    },
+    {
+      "path": "src/runtime/index.ts"
+    },
+    {
+      "path": "src/runtime/controller.ts"
+    },
+    {
+      "path": "src/runtime/storage.ts"
+    },
+    {
+      "path": "src/runtime/weight.ts"
+    },
+    {
+      "path": "src/scheduler/index.ts"
+    },
+    {
+      "path": "src/app/cooking-shell.tsx"
+    },
+    {
+      "path": "src/app/cooking-view.tsx"
+    },
+    {
+      "path": "src/app/globals.css"
+    },
+    {
+      "path": "src/app/labels.ts"
+    },
+    {
+      "path": "src/app/preview.tsx"
+    },
+    {
+      "path": "tests/u1/compiler.test.ts"
+    },
+    {
+      "path": "tests/e2e/u1-preview.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u2-storage.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "path": "tests/u2/fixture.ts"
+    },
+    {
+      "path": "tests/u2/weight.test.ts"
+    },
+    {
+      "path": "tests/u2/runtime.test.ts"
+    },
+    {
+      "path": "tests/u2/scheduler.test.ts"
+    },
+    {
+      "path": "tests/u2/storage.test.ts"
+    },
+    {
+      "path": "tests/u2/controller.test.ts"
+    },
+    {
+      "path": "tests/u2/cooking-view.test.ts"
+    }
+  ]
+}

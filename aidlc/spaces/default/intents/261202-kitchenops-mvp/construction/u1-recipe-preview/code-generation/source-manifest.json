@@ -1,0 +1,109 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-recipe-preview",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".github/workflows/kitchenops.yml"
+    },
+    {
+      "path": ".gitignore"
+    },
+    {
+      "path": "data/flavors/salt-lemon.yaml"
+    },
+    {
+      "path": "data/kitchen.yaml"
+    },
+    {
+      "path": "data/meal-plans/2026-W50.yaml"
+    },
+    {
+      "path": "data/playbooks/assemble.yaml"
+    },
+    {
+      "path": "data/policy.yaml"
+    },
+    {
+      "path": "data/recipes/lemon-cucumber.yaml"
+    },
+    {
+      "path": "eslint.config.mjs"
+    },
+    {
+      "path": "next.config.ts"
+    },
+    {
+      "path": "package-lock.json"
+    },
+    {
+      "path": "package.json"
+    },
+    {
+      "path": "playwright.config.ts"
+    },
+    {
+      "path": "scripts/catalog.ts"
+    },
+    {
+      "path": "scripts/public-inputs.json"
+    },
+    {
+      "path": "scripts/serve.mjs"
+    },
+    {
+      "path": "src/app/globals.css"
+    },
+    {
+      "path": "src/app/layout.tsx"
+    },
+    {
+      "path": "src/app/page.tsx"
+    },
+    {
+      "path": "src/app/preview.tsx"
+    },
+    {
+      "path": "src/app/preview/[servings]/page.tsx"
+    },
+    {
+      "path": "src/compiler/index.ts"
+    },
+    {
+      "path": "src/domain/schema.ts"
+    },
+    {
+      "path": "src/domain/types.ts"
+    },
+    {
+      "path": "tests/e2e/u1-preview.spec.ts"
+    },
+    {
+      "path": "tests/u1/cli.test.ts"
+    },
+    {
+      "path": "tests/u1/compiler.test.ts"
+    },
+    {
+      "path": "tests/u1/fixture.ts"
+    },
+    {
+      "path": "tests/u1/preview.test.ts"
+    },
+    {
+      "path": "tests/u1/schema.test.ts"
+    },
+    {
+      "path": "tsconfig.json"
+    },
+    {
+      "path": "vitest.config.ts"
+    },
+    {
+      "path": "src/domain/diagnostic.ts"
+    },
+    {
+      "path": "scripts/verify-export.ts"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-single-dish",
+  "upstream_ids": [
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.4.3",
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR2.2",
+    "NFR4.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.1.1",
+      "status": "N/A",
+      "target": "u4-weekly-shopping"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "src/runtime/storage.ts"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "src/app/preview.tsx"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "src/app/cooking-view.tsx"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "tests/u2/runtime.test.ts"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "N/A",
+      "target": "u5-feedback-offline"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "OK",
+      "target": "tests/e2e/u2-storage.spec.ts"
+    },
+    {
+      "id": "AC3.4.3",
+      "status": "OK",
+      "target": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "src/app/cooking-shell.tsx"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "tests/u2/scheduler.test.ts"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "src/runtime/storage.ts"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "src/app/cooking-view.tsx"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-weekly-shopping",
+  "version": 1,
+  "writes": [
+    { "path": "src/app/servings-control.tsx" },
+    {
+      "path": "data/meal-plans/2026-W50.yaml"
+    },
+    {
+      "path": "data/playbooks/steam.yaml"
+    },
+    {
+      "path": "data/playbooks/simmer.yaml"
+    },
+    {
+      "path": "data/recipes/steamed-carrot.yaml"
+    },
+    {
+      "path": "data/recipes/tomato-tofu.yaml"
+    },
+    {
+      "path": "data/recipes/lemon-cabbage.yaml"
+    },
+    {
+      "path": "scripts/public-inputs.json"
+    },
+    {
+      "path": "scripts/public-meals.json"
+    },
+    {
+      "path": "scripts/catalog.ts"
+    },
+    {
+      "path": "scripts/verify-export.ts"
+    },
+    {
+      "path": "scripts/serve.mjs"
+    },
+    {
+      "path": "src/shopping/week.ts"
+    },
+    {
+      "path": "src/shopping/index.ts"
+    },
+    {
+      "path": "src/shopping/format.ts"
+    },
+    {
+      "path": "src/domain/calendar.ts"
+    },
+    {
+      "path": "src/domain/units.ts"
+    },
+    {
+      "path": "src/compiler/index.ts"
+    },
+    {
+      "path": "src/app/weekly-plan.tsx"
+    },
+    {
+      "path": "src/app/shopping-view.tsx"
+    },
+    {
+      "path": "src/app/cooking-shell.tsx"
+    },
+    {
+      "path": "src/app/preview.tsx"
+    },
+    {
+      "path": "src/app/preview/[servings]/page.tsx"
+    },
+    {
+      "path": "src/app/page.tsx"
+    },
+    {
+      "path": "src/app/labels.ts"
+    },
+    {
+      "path": "src/app/layout.tsx"
+    },
+    {
+      "path": "src/app/globals.css"
+    },
+    {
+      "path": "tests/u1/cli.test.ts"
+    },
+    {
+      "path": "tests/u1/fixture.ts"
+    },
+    {
+      "path": "tests/u3/meal.test.ts"
+    },
+    {
+      "path": "tests/u4/weekly.test.ts"
+    },
+    {
+      "path": "tests/u4/shopping.test.ts"
+    },
+    {
+      "path": "tests/u4/format.test.ts"
+    },
+    {
+      "path": "tests/u4/cli.test.ts"
+    },
+    {
+      "path": "tests/e2e/u1-preview.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u3-multi-dish.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u4-weekly-shopping.spec.ts"
+    },
+    {
+      "path": "package.json"
+    },
+    {
+      "path": ".github/workflows/kitchenops.yml"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "AGENTS.md"
+    },
+    {
+      "path": "tsconfig.json"
+    }
+  ]
+}

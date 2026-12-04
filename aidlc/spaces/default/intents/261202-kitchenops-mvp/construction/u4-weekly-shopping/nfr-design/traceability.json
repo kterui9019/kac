@@ -1,0 +1,50 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-weekly-shopping",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "週・人数・画面幅／レスポンシブCSS"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "Weekly/Shoppingのインメモリ状態とローカルBlob"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "C4の計算と出力／十進分量と安定整列"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "CLI/CIの生成比較・カバレッジゲート"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "ユーザー操作からのClipboardとBlob"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "サンプル配布境界"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "日付・整数検証と失敗時の結果破棄"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  "flavors/salt-lemon.yaml",
+  "kitchen.yaml",
+  "meal-plans/2026-W50.yaml",
+  "playbooks/assemble.yaml",
+  "playbooks/pan-fry.yaml",
+  "playbooks/simmer.yaml",
+  "playbooks/steam.yaml",
+  "policy.yaml",
+  "recipes/lemon-cabbage.yaml",
+  "recipes/lemon-cucumber.yaml",
+  "recipes/steamed-carrot.yaml",
+  "recipes/tofu-steak.yaml",
+  "recipes/tomato-tofu.yaml"
+]

@@ -1,0 +1,48 @@
+# シャープ KN-HW16H レシピ集 p.74「蒸し野菜」100〜200g、蒸し水200mL、0241。
+# https://jp.sharp/restricted/support/manual/hotcook/knhw16h_recipe.pdf?productId=KN-HW16H#page=74
+# 蒸し水は食べる分量に含まない。塩0.8g / 仕込み100.8g ≈ 0.8%。蒸発と素材の塩分は未実測。
+schemaVersion: 1
+id: steamed-carrot
+name: にんじんの塩蒸し
+playbook: steam
+baseServings: 2
+minServings: 2
+maxServings: 4
+exclusiveResources: { hotcook: 1 }
+ingredients:
+  - { id: carrot, name: にんじん, amount: 100, unit: g }
+  - { id: salt, name: 塩, amount: 0.8, unit: g }
+bindings:
+  prep:
+    - id: slice
+      action: prepare
+      take: [carrot]
+      resources: { board: 1 }
+      instruction: にんじんを洗い、厚さ1cmに切る
+      estimatedSeconds: 90
+  cook:
+    - id: steam
+      action: heat
+      uses: [carrot]
+      appliance:
+        {
+          resource: hotcook,
+          setting: "KN-HW16H・自動0241 蒸し野菜。野菜100〜200g、蒸し水200mL",
+        }
+      instruction: 野菜が100〜200gの範囲にあることを確かめる。まぜ技ユニットを外し、内鍋に水200mL、蒸しトレイににんじんを入れて運転する
+      estimatedSeconds: 1200
+      completion: 機器の運転終了後、蒸気に注意して開け、中心に竹串が通ることを確かめる
+  finish:
+    - {
+        id: salt,
+        action: measure,
+        take: [salt],
+        instruction: 蒸したにんじんに塩を振ってなじませる,
+        estimatedSeconds: 15,
+      }
+    - {
+        id: serve,
+        action: serve,
+        instruction: 小鉢に取り分ける,
+        estimatedSeconds: 20,
+      }

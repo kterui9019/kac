@@ -1,0 +1,50 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-recipe-preview",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR3.2",
+    "NFR3.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Playwrightの3幅検査"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "outのみをローカル配信"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "CIの生成物比較"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "mainのサンプル限定成果物と配布先設定"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "許可入力の照合と出力検査"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "CLIと画面が共用する静的カタログ"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "CIの行80%閾値とE2E"
+    }
+  ]
+}

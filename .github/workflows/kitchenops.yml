@@ -1,0 +1,66 @@
+name: KitchenOps
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      KITCHENOPS_CI_CANARY: kitchenops-private-test-marker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run validate
+      - run: npm run compile
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:e2e
+      - run: npm run build
+      - name: 配布対象を検査
+        run: |
+          node --import tsx scripts/verify-export.ts
+          test -s generated/catalog.json
+          test -s out/sw.js
+          test -s out/manifest.webmanifest
+          test -s out/kitchenops-192.png
+          test -s out/kitchenops-512.png
+          if grep -aRFq "$KITCHENOPS_CI_CANARY" out generated/catalog.json; then exit 1; fi
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .ci-base
+          persist-credentials: false
+      - name: コンパイル済み献立の差分
+        if: github.event_name == 'pull_request'
+        run: |
+          if test -f .ci-base/package-lock.json && test -f .ci-base/scripts/catalog.ts; then
+            npm --prefix .ci-base ci
+            npm --prefix .ci-base run compile
+            npm --prefix .ci-base --silent run diff > generated/baseline-additions.json
+            npm run diff -- --base generated/baseline-additions.json --current generated/catalog.json
+          else
+            npm run diff
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: kitchenops-${{ github.sha }}
+          path: |
+            out/
+            generated/catalog.json
+          if-no-files-found: error

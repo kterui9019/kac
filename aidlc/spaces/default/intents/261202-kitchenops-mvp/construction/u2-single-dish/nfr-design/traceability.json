@@ -1,0 +1,44 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-single-dish",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR2.2",
+    "NFR4.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "一列カード・44pxタップ領域"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "絶対期限の再表示と可視復帰時のWake Lock"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "固定時刻による境界試験"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "端末オリジン内の保存"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "最新版照合と原子更新・再読込"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "テキスト描画と保存形式検査"
+    }
+  ]
+}

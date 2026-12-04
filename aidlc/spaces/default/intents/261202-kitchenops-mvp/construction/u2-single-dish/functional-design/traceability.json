@@ -1,0 +1,62 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-single-dish",
+  "upstream_ids": [
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.4.3"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.1.1",
+      "status": "N/A",
+      "target": "u4-weekly-shopping"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "N/A",
+      "target": "u5-feedback-offline"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "AC3.4.3",
+      "status": "OK",
+      "target": "functional-spec.md"
+    }
+  ]
+}

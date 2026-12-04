@@ -1,0 +1,44 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-single-dish",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR2.2",
+    "NFR4.1",
+    "NFR4.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Chromeで実画面幅試験"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "ブラウザーの時計とWake Lock"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "CIの単体・E2E・カバレッジ検査"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "IndexedDBトランザクションとタブ間更新通知"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "ローカル静的配布・外部通信観測"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "テキスト描画・配布ファイル検査"
+    }
+  ]
+}

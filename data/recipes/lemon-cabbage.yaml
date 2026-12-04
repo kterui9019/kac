@@ -1,0 +1,38 @@
+# 塩2g / 総量250g。食材固有の食塩相当量は未実測。
+schemaVersion: 1
+id: lemon-cabbage
+name: キャベツの塩レモン和え
+playbook: assemble
+flavor: salt-lemon
+baseServings: 2
+minServings: 1
+maxServings: 4
+weightAdjustment:
+  { sourceIngredientId: cabbage, scaledIngredientIds: [lemon, salt] }
+exclusiveResources: { bowl: 1 }
+ingredients:
+  - { id: cabbage, name: キャベツ, amount: 244, unit: g }
+bindings:
+  prep:
+    - {
+        id: slice,
+        action: prepare,
+        take: [cabbage],
+        resources: { board: 1 },
+        instruction: キャベツを洗い、水気を切って細切りにする,
+        estimatedSeconds: 120,
+      }
+  finish:
+    - {
+        id: dress,
+        action: mix,
+        uses: [cabbage, sauce],
+        instruction: キャベツに準備した塩レモンだれをなじませる,
+        estimatedSeconds: 40,
+      }
+    - {
+        id: serve,
+        action: serve,
+        instruction: 小鉢に盛る,
+        estimatedSeconds: 15,
+      }

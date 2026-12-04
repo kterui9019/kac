@@ -1,0 +1,38 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-multi-dish",
+  "upstream_ids": [
+    "NFR2.1",
+    "NFR3.1",
+    "NFR1.1",
+    "NFR3.2",
+    "NFR4.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "IndexedDBの絶対期限復元"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "固定時計・CIの境界試験"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Chromiumの画面幅検査"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "ロック中の照合と2タブCI試験"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "ローカル静的成果物と配布検査"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-recipe-preview",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR4.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "可変幅・3幅で同一表示を確認"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "ローカル静的プレビュー"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "順序を保った二度生成とバイト比較"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "サンプル限定ビルドと配布設定"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "YAML入力制限・テキスト描画・秘密値検査"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+schemaVersion: 1
+week: 2026-W50
+meals:
+  - date: "2026-12-07"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: lemon-cucumber, role: side }
+      - { recipe: tomato-tofu, role: main }
+  - date: "2026-12-08"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: lemon-cucumber, role: side }
+      - { recipe: tofu-steak, role: main }
+  - date: "2026-12-09"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: steamed-carrot, role: side }
+      - { recipe: tomato-tofu, role: main }
+  - date: "2026-12-10"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: lemon-cabbage, role: side }
+      - { recipe: tofu-steak, role: main }
+  - date: "2026-12-11"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: steamed-carrot, role: side }
+      - { recipe: tofu-steak, role: main }
+  - date: "2026-12-12"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: lemon-cabbage, role: side }
+      - { recipe: tomato-tofu, role: main }
+  - date: "2026-12-13"
+    slot: dinner
+    servings: 2
+    dishes:
+      - { recipe: lemon-cucumber, role: side }
+      - { recipe: tofu-steak, role: main }

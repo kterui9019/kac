@@ -1,0 +1,100 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-multi-dish",
+  "version": 1,
+  "writes": [
+    {
+      "path": "src/app/preview.tsx"
+    },
+    {
+      "path": "src/app/cooking-view.tsx"
+    },
+    {
+      "path": "src/app/page.tsx"
+    },
+    {
+      "path": "src/app/labels.ts"
+    },
+    {
+      "path": "src/runtime/storage.ts"
+    },
+    {
+      "path": "src/runtime/types.ts"
+    },
+    {
+      "path": "src/runtime/index.ts"
+    },
+    {
+      "path": "src/runtime/controller.ts"
+    },
+    {
+      "path": "src/scheduler/resources.ts"
+    },
+    {
+      "path": "src/scheduler/index.ts"
+    },
+    {
+      "path": "src/domain/equipment.ts"
+    },
+    {
+      "path": "src/compiler/index.ts"
+    },
+    {
+      "path": "src/app/preview/[servings]/page.tsx"
+    },
+    {
+      "path": "data/meal-plans/2026-W50.yaml"
+    },
+    {
+      "path": "data/playbooks/pan-fry.yaml"
+    },
+    {
+      "path": "data/recipes/tofu-steak.yaml"
+    },
+    {
+      "path": "tests/u1/preview.test.ts"
+    },
+    {
+      "path": "tests/u1/cli.test.ts"
+    },
+    {
+      "path": "tests/u1/fixture.ts"
+    },
+    {
+      "path": "tests/u3/scheduler.test.ts"
+    },
+    {
+      "path": "tests/u3/meal.test.ts"
+    },
+    {
+      "path": "tests/u3/runtime.test.ts"
+    },
+    {
+      "path": "tests/u3/fixture.ts"
+    },
+    {
+      "path": "tests/u2/controller.test.ts"
+    },
+    {
+      "path": "tests/u2/idb-fixture.ts"
+    },
+    {
+      "path": "tests/u2/storage.test.ts"
+    },
+    {
+      "path": "tests/e2e/u2-cooking.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u2-storage.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u3-multi-dish.spec.ts"
+    },
+    {
+      "path": "tests/e2e/u1-preview.spec.ts"
+    },
+    {
+      "path": "scripts/public-inputs.json"
+    }
+  ]
+}
