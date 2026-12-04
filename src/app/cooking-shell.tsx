@@ -10,6 +10,7 @@ import { CookingController } from "../runtime/controller";
 import { watchSessions } from "../runtime/storage";
 import { CookingView } from "./cooking-view";
 import { keepScreenAwake } from "../pwa/wake-lock";
+import { appRoot } from "../app-path";
 
 export function CookingShell({
   meal,
@@ -66,7 +67,7 @@ export function CookingShell({
   const sessionId = state.session?.sessionId;
   useEffect(() => {
     if (entered && status === "finished" && sessionId)
-      history.replaceState(null, "", "/#finished/" + sessionId);
+      history.replaceState(null, "", appRoot + "#finished/" + sessionId);
   }, [entered, status, sessionId]);
   useEffect(() => {
     if (!status || status === "finished") return;
@@ -172,7 +173,7 @@ export function CookingShell({
           controller.closeFinished();
           if (browse) browse();
           else {
-            history.replaceState(null, "", "/");
+            history.replaceState(null, "", appRoot);
             location.reload();
           }
         }}

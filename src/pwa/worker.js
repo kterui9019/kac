@@ -1,7 +1,11 @@
 /* Replaced by the static build with the verified assets for this generation. */
 const release = "__KITCHENOPS_RELEASE__";
 const assets = new Map(release.assets);
-const prefix = "kitchenops-static-v1-";
+// Preserve the original root cache namespace. Scoped installs use a disjoint one.
+const prefix =
+  release.scope === "/"
+    ? "kitchenops-static-v1-"
+    : "kitchenops-scoped-v1:" + release.scope + ":";
 const name = prefix + release.hash;
 
 self.addEventListener("install", (event) => {

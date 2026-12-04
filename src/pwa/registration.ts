@@ -1,3 +1,5 @@
+import { appRoot } from "../app-path";
+
 export type OfflineState = "preparing" | "ready" | "unavailable";
 export function observeOffline(
   sw: ServiceWorkerContainer | undefined,
@@ -6,9 +8,16 @@ export function observeOffline(
   let disposed = false,
     registration: ServiceWorkerRegistration | undefined;
   const workers = new Set<ServiceWorker>();
+  function controlsApp() {
+    const controller = sw?.controller;
+    return (
+      controller?.state === "activated" &&
+      new URL(controller.scriptURL).pathname === appRoot + "sw.js"
+    );
+  }
   function report() {
     if (disposed) return;
-    if (sw?.controller?.state === "activated") publish("ready");
+    if (controlsApp()) publish("ready");
     else if (
       registration &&
       !registration.installing &&
@@ -38,7 +47,7 @@ export function observeOffline(
   }
   sw.addEventListener("controllerchange", observe);
   void sw
-    .register("/sw.js", { scope: "/", updateViaCache: "none" })
+    .register(appRoot + "sw.js", { scope: appRoot, updateViaCache: "none" })
     .then((reg) => {
       if (disposed) return;
       registration = reg;
@@ -46,8 +55,7 @@ export function observeOffline(
       observe();
     })
     .catch(() => {
-      if (!disposed)
-        publish(sw.controller?.state === "activated" ? "ready" : "unavailable");
+      if (!disposed) publish(controlsApp() ? "ready" : "unavailable");
     });
   return () => {
     disposed = true;

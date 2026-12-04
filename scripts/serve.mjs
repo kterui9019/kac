@@ -9,6 +9,7 @@ const { values } = parseArgs({
     host: { type: "string", default: "127.0.0.1" },
   },
 });
+const appRoot = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/";
 const base = resolve(
     process.env.KITCHENOPS_TEST_FIXTURES === "1" ? "out-e2e" : "out",
   ),
@@ -29,7 +30,8 @@ const server = createServer(async (req, res) => {
     const pathname = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
-    let path = resolve(base, "." + pathname);
+    if (!pathname.startsWith(appRoot)) throw new Error("outside app");
+    let path = resolve(base, "./" + pathname.slice(appRoot.length));
     if (path !== base && !path.startsWith(base + sep))
       throw new Error("invalid path");
     if ((await stat(path)).isDirectory()) path = join(path, "index.html");
@@ -38,7 +40,8 @@ const server = createServer(async (req, res) => {
       "Content-Type",
       mime[extname(path)] ?? "application/octet-stream",
     );
-    if (pathname === "/sw.js") res.setHeader("Cache-Control", "no-cache");
+    if (pathname === appRoot + "sw.js")
+      res.setHeader("Cache-Control", "no-cache");
     const stream = createReadStream(path);
     stream.on("error", () => res.destroy());
     stream.pipe(res);

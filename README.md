@@ -1,6 +1,14 @@
 # kac
 kitchen as code
 
+### GitHub Pages で開く
+
+公開後は [KitchenOps](https://kterui9019.github.io/kac/) からサンプルの週間献立を開けます。初回はオンラインで開き、画面に「オフラインで利用できます」と表示されるまで待ちます。
+
+初回の公開設定では、リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。公開・更新時は **Actions → KitchenOps → Run workflow** で `main` を選んで実行します。ルートと公開パスのブラウザー試験が通ると、許可済みのサンプルだけを含む `out/` を公開します。公開環境に承認者を設定した場合は、その承認後に配布されます。
+
+`NEXT_PUBLIC_BASE_PATH=/kac npm run build` と `NEXT_PUBLIC_BASE_PATH=/kac npm start` を順に実行すると、同じ構成をローカルの `http://127.0.0.1:3000/kac/` で確認できます。公開パス用の実ブラウザー試験は `NEXT_PUBLIC_BASE_PATH=/kac npm run test:e2e` で実行します。
+
 ## KitchenOpsを動かす
 
 Node.js 24とnpmで動作します。Gitで管理されたレシピと献立を端末向けの静的サイトにコンパイルします。
