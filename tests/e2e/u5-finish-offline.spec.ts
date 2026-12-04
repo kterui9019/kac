@@ -12,6 +12,7 @@ import {
 import { resolve, join, extname, sep } from "node:path";
 import type { AddressInfo } from "node:net";
 import { pwaFiles } from "../../scripts/pwa";
+import { appRoot, basePath } from "../../src/app-path";
 import type { Session } from "../../src/runtime/types";
 import { finishedSession } from "../u5/fixture";
 const button = (p: Page, name: string) =>
@@ -42,7 +43,7 @@ async function current(p: Page): Promise<Session> {
     }
   });
 }
-async function start(p: Page, url = "/") {
+async function start(p: Page, url = appRoot) {
   await p.goto(url);
   await ready(p);
   await p.getByTestId("day-2026-12-08").click();
@@ -88,7 +89,7 @@ test("週間献立→2品調理→オフライン中断復帰→振り返りの�
 }, info) => {
   await page.clock.install({ time: new Date("2026-12-08T10:00:00Z") });
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/");
+  await page.goto(appRoot);
   await ready(page);
   await context.setOffline(true);
   await page.reload();
@@ -113,6 +114,7 @@ test("週間献立→2品調理→オフライン中断復帰→振り返りの�
     ).toBe(true);
   }
   await finishAfterDeadline(page);
+  expect(new URL(page.url()).pathname).toBe(appRoot);
   await click(page, "振り返りを記録");
   const target = page.getByLabel("対象の料理");
   const dish = before.meal.dishes.find((d) => d.recipeId === "tofu-steak")!;
@@ -158,13 +160,14 @@ test("週間献立→2品調理→オフライン中断復帰→振り返りの�
   });
   await click(page, "週間献立へ戻る");
   await expect(page.getByRole("heading", { name: "週間献立" })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(appRoot);
 });
 
 test("未評価で終了でき、保存失敗時の入力と別タブで確定した評価を保つ", async ({
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto(appRoot);
   await ready(page);
   const done = finishedSession();
   await page.evaluate(async (s) => {
@@ -183,7 +186,7 @@ test("未評価で終了でき、保存失敗時の入力と別タブで確定�
       db.close();
     }
   }, done);
-  const route = "/#finished/" + done.sessionId;
+  const route = appRoot + "#finished/" + done.sessionId;
   await page.goto(route);
   await click(page, "週間献立へ戻る");
   await expect(page.getByRole("heading", { name: "週間献立" })).toBeVisible();
@@ -221,7 +224,7 @@ test("未評価で終了でき、保存失敗時の入力と別タブで確定�
 // package's catalog payload changes. Both run the actual built application and worker.
 async function releases(info: TestInfo) {
   const old = info.outputPath("old-package"),
-    modern = resolve("out-e2e");
+    modern = resolve(basePath ? "out" : "out-e2e");
   mkdirSync(old, { recursive: true });
   cpSync(modern, old, { recursive: true });
   const files = readdirSync(old, { recursive: true, encoding: "utf8" }).filter(
@@ -250,14 +253,24 @@ async function releases(info: TestInfo) {
     failed = false;
   const server = createServer((req, res) => {
     const url = new URL(req.url!, "http://local");
-    let path = resolve(root, "." + decodeURIComponent(url.pathname));
+    if (!url.pathname.startsWith(appRoot)) {
+      res.writeHead(404).end();
+      return;
+    }
+    let path = resolve(
+      root,
+      "./" + decodeURIComponent(url.pathname.slice(appRoot.length)),
+    );
     if (path !== root && !path.startsWith(root + sep)) {
       res.writeHead(404).end();
       return;
     }
     if (existsSync(path) && statSync(path).isDirectory())
       path = join(path, "index.html");
-    if (!existsSync(path) || (failed && url.pathname === "/kitchenops.svg")) {
+    if (
+      !existsSync(path) ||
+      (failed && url.pathname === appRoot + "kitchenops.svg")
+    ) {
       res.writeHead(404).end();
       return;
     }
@@ -276,7 +289,7 @@ async function releases(info: TestInfo) {
   });
   await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
   return {
-    url: "http://127.0.0.1:" + (server.address() as AddressInfo).port,
+    url: "http://127.0.0.1:" + (server.address() as AddressInfo).port + appRoot,
     modern: (fail: boolean) => {
       root = modern;
       failed = fail;

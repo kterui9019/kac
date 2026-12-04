@@ -1,26 +1,27 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { appRoot } from "../src/app-path";
 
 const manifest = {
-  id: "/",
+  id: appRoot,
   name: "KitchenOps",
   short_name: "KitchenOps",
   lang: "ja",
-  start_url: "/",
-  scope: "/",
+  start_url: appRoot,
+  scope: appRoot,
   display: "standalone",
   background_color: "#faf9f4",
   theme_color: "#183c30",
   icons: [
     ...[192, 512].map((size) => ({
-      src: "/kitchenops-" + size + ".png",
+      src: appRoot + "kitchenops-" + size + ".png",
       sizes: size + "x" + size,
       type: "image/png",
       purpose: "any maskable",
     })),
     {
-      src: "/kitchenops.svg",
+      src: appRoot + "kitchenops.svg",
       sizes: "any",
       type: "image/svg+xml",
       purpose: "any maskable",
@@ -66,7 +67,7 @@ export function pwaFiles(output: string, approvedFiles: string[]) {
     )
       continue;
     if (file.startsWith("404/") || file.startsWith("_not-found/")) continue;
-    const path = "/" + file.replace(/(^|\/)index\.html$/, "$1");
+    const path = appRoot + file.replace(/(^|\/)index\.html$/, "$1");
     const body =
       generated.get(file) ??
       rasterIcons.get(file) ??
@@ -74,6 +75,7 @@ export function pwaFiles(output: string, approvedFiles: string[]) {
     assets.push([path, "sha256-" + hash(body)]);
   }
   const release = {
+    scope: appRoot,
     assets,
     hash: createHash("sha256")
       .update(template)

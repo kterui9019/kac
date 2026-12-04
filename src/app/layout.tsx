@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { OfflineStatus } from "./offline-status";
+import { appRoot } from "../app-path";
 export const metadata: Metadata = {
   title: "KitchenOps | 週間献立と調理",
-  manifest: "/manifest.webmanifest",
-  icons: { icon: "/kitchenops.svg", apple: "/kitchenops-192.png" },
+  manifest: appRoot + "manifest.webmanifest",
+  icons: {
+    icon: appRoot + "kitchenops.svg",
+    apple: appRoot + "kitchenops-192.png",
+  },
   description: "工程ごとに、使う器具と分量を確認できます。",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -4,6 +4,18 @@
   "version": 1,
   "writes": [
     {
+      "path": "next.config.ts"
+    },
+    {
+      "path": "playwright.config.ts"
+    },
+    {
+      "path": "src/app-path.ts"
+    },
+    {
+      "path": "tests/e2e/pages.spec.ts"
+    },
+    {
       "path": ".github/workflows/kitchenops.yml"
     },
     {

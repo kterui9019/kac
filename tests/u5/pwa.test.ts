@@ -130,7 +130,16 @@ it("有効化され制御を取得してから準備完了とする", async () =
   const cb = vi.fn();
   const stop = observeOffline(sw as unknown as ServiceWorkerContainer, cb);
   await vi.waitFor(() => expect(cb).toHaveBeenCalledWith("preparing"));
-  sw.controller = Object.assign(new EventTarget(), { state: "activated" });
+  sw.controller = Object.assign(new EventTarget(), {
+    state: "activated",
+    scriptURL: "https://local.test/other/sw.js",
+  });
+  sw.dispatchEvent(new Event("controllerchange"));
+  expect(cb).toHaveBeenLastCalledWith("preparing");
+  sw.controller = Object.assign(new EventTarget(), {
+    state: "activated",
+    scriptURL: "https://local.test/sw.js",
+  });
   sw.dispatchEvent(new Event("controllerchange"));
   expect(cb).toHaveBeenLastCalledWith("ready");
   stop();

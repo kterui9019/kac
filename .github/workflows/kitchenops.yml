@@ -1,5 +1,6 @@
 name: KitchenOps
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -64,3 +65,32 @@ jobs:
             out/
             generated/catalog.json
           if-no-files-found: error
+      - name: Pages 用の本番ビルドとブラウザー試験
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+        run: |
+          npm run test:e2e
+          node --import tsx scripts/verify-export.ts
+          if grep -aRFq "$KITCHENOPS_CI_CANARY" out; then exit 1; fi
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          path: out/
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: GitHub Pages に公開
+        id: deployment
+        uses: actions/deploy-pages@v4
