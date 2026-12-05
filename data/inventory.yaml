@@ -1,0 +1,11 @@
+- name: 鶏もも（冷凍）
+  qty: 280
+  unit: g
+  storage: freezer
+  expiresOn: '2026-12-26'
+  note: 12/5買い出しの余り（527g購入、カレー用を除いた分）。小分け冷凍
+- name: 冷凍ほうれん草
+  qty: 100
+  unit: g
+  storage: freezer
+  note: 家にある在庫（カレー用）
