@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fdfcfa;
+  --color-ink: #1c1a17;
+  --color-vermilion: #c73e1d;
+  --color-matcha: #5c7351;
+  --color-sand: #efe9e0;
+  --color-line: #e7e0d4;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #171512;
+    --color-ink: #ece7dd;
+    --color-sand: #26221c;
+    --color-line: #3a352c;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
