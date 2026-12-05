@@ -350,8 +350,18 @@ return (
 {route.name === 'recipe' && <RecipeDetail slug={route.slug} />}
 {route.name === 'inventory' && <InventoryView />}
 </main>
-<footer className="mt-14 text-xs text-ink/40">
-レシピ・献立・在庫は YAML で管理され、GitHub Actions で自動公開されています。
+<footer className="mt-14 text-xs text-ink/40 space-y-2">
+<p>レシピ・献立・在庫は YAML で管理され、GitHub Actions で自動公開されています。</p>
+<p>
+料理写真（Wikimedia Commons）:{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:Acqua_Pazza_in_Ebisu.jpg">Acqua Pazza in Ebisu</a> by Syced（CC0） /{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:Nikujaga_by_kina3.jpg">Nikujaga</a> by kina3（CC BY 2.0） /{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:%E9%B6%8F%E5%A4%A7%E6%A0%B9_(1872533767).jpg">鶏大根</a> by ketou-daisuki（CC BY-SA 2.0） /{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:Grilled_plated_salmon_fillet.jpg">Grilled plated salmon fillet</a> by DanaTentis（CC0） /{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:Pot-au-feu2.jpg">Pot-au-feu2</a> by Andre（CC BY-SA 3.0） /{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg">Beef curry rice 003</a> by Ocdp（CC0） /{' '}
+<a className="underline" href="https://commons.wikimedia.org/wiki/File:Hamburg_steak.jpg">Hamburg steak</a> by Hajime Nakano（CC BY 2.0）
+</p>
 </footer>
 </div>
 </div>
